@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ErrorMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testErrorAccessors()
     {
         $error = new ErrorMessage();

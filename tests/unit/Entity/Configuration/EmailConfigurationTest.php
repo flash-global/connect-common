@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class EmailConfigurationTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testEmailSenderAccessors()
     {
         $configuration = new EmailConfiguration();

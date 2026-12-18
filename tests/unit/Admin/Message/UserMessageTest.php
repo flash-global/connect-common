@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class UserMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->oneAccessors('user', true);

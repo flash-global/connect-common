@@ -61,7 +61,7 @@ abstract class AbstractSource extends AbstractEntity
      *
      * @return $this
      */
-    public function setId(int $id = null)
+    public function setId(?int $id = null)
     {
         $this->id = $id;
 

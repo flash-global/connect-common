@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 class SignedMessageDecoratorTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
 
     public function testConstructor()
     {

@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class RegenMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->oneAccessors('entityID', true);

@@ -2,8 +2,11 @@
 
 namespace Fei\Service\Connect\Common\Message\Http;
 
+use Laminas\Diactoros\ServerRequestFactory as Base;
+use Laminas\Diactoros\ServerRequestFilter\FilterServerRequestInterface;
+use Laminas\Diactoros\UriFactory;
+use Psr\Http\Message\ServerRequestInterface;
 use UnexpectedValueException;
-use Zend\Diactoros\ServerRequestFactory as Base;
 
 /**
  * Class ProfileAssociationRequestFactory
@@ -16,21 +19,25 @@ class MessageServerRequestFactory extends Base
      * {@inheritdoc}
      */
     public static function fromGlobals(
-        array $server = null,
-        array $query = null,
-        array $body = null,
-        array $cookies = null,
-        array $files = null
-    ) {
-        $server  = static::normalizeServer($server ?: $_SERVER);
-        $files   = static::normalizeFiles($files ?: $_FILES);
-        $headers = static::marshalHeaders($server);
+        ?array $server = null,
+        ?array $query = null,
+        ?array $body = null,
+        ?array $cookies = null,
+        ?array $files = null,
+        ?FilterServerRequestInterface $requestFilter = null
+    ): ServerRequestInterface {
+        $server  = \Laminas\Diactoros\normalizeServer(
+            $server ?: $_SERVER,
+            is_callable('apache_request_headers') ? 'apache_request_headers' : null
+        );
+        $files   = \Laminas\Diactoros\normalizeUploadedFiles($files ?: $_FILES);
+        $headers = \Laminas\Diactoros\marshalHeadersFromSapi($server);
 
-        return new MessageServerRequest(
+        $request = new MessageServerRequest(
             $server,
             $files,
-            static::marshalUriFromServer($server, $headers),
-            static::get('REQUEST_METHOD', $server, 'GET'),
+            UriFactory::createFromSapi($server, $headers),
+            \Laminas\Diactoros\marshalMethodFromSapi($server),
             'php://input',
             $headers,
             $cookies ?: $_COOKIE,
@@ -38,6 +45,17 @@ class MessageServerRequestFactory extends Base
             $body ?: $_POST,
             static::marshalProtocolVersion($server)
         );
+
+        if ($requestFilter) {
+            return $requestFilter($request);
+        }
+
+        // Same result as with zend-diactoros 1.x: "X-Forwarded-Proto: https" forces the https scheme
+        if ('https' === strtolower($request->getHeaderLine('x-forwarded-proto'))) {
+            $request = $request->withUri($request->getUri()->withScheme('https'), true);
+        }
+
+        return $request;
     }
 
     /**

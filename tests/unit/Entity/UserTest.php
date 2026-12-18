@@ -21,6 +21,8 @@ use PHPUnit\Framework\TestCase;
  */
 class UserTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testUserNameAccessors()
     {
         $user = new User();

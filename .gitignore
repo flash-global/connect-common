@@ -1,3 +1,5 @@
 vendor/
 tests/_output
 .idea
+tests/_support/_generated
+composer.lock

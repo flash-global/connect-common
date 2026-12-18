@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
 
 class ForeignServiceIdTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testNameAccessors()
     {
         $foreignServiceId = new ForeignServiceId();

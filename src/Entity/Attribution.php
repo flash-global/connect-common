@@ -169,7 +169,7 @@ class Attribution extends AbstractEntity
 
         $role = $this->getRole();
         if ($role) {
-            $roleParts = explode(':', $role->getRole());
+            $roleParts = explode(':', $role->getRole() ?? '');
             if (count($roleParts) === 3) {
                 $localUsername = $roleParts[2];
             }

@@ -276,7 +276,7 @@ class UserValidator extends AbstractValidator
 
     public function validateLanguage($language)
     {
-        if (!preg_match('/^[a-z]{2}(_[A-Z]{2})?$/', $language)) {
+        if (!preg_match('/^[a-z]{2}(_[A-Z]{2})?$/', $language ?? '')) {
             $this->addError('language', 'Lang has to be a locale formatted string (en or en_GB)');
             return false;
         }

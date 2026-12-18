@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 class MessageServerRequestTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testProfileAssociationMessageExtractorAccessors()
     {
         $extractor = $this->getMockBuilder(EncryptedMessageExtractor::class)->getMock();

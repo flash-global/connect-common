@@ -15,6 +15,8 @@ use PHPUnit\Framework\TestCase;
  */
 class TokenRequestTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testIssuerAccessor()
     {
         $tokenRequest = new TokenRequest();
@@ -48,7 +50,7 @@ class TokenRequestTest extends TestCase
         $this->assertAttributeEquals($tokenRequest->getAttributionId(), 'attributionId', $tokenRequest);
     }
 
-    public function dataAttributionAccessor()
+    public static function dataAttributionAccessor()
     {
         return [
             0 => [

@@ -18,6 +18,8 @@ use PHPUnit\Framework\TestCase;
  */
 class UserGroupTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testNameAccessors()
     {
         $group = new UserGroup();

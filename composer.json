@@ -4,8 +4,8 @@
   "type": "library",
   "license": "GPL-3.0",
   "config": {
-    "platform": {
-      "php": "7.0.14"
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
     }
   },
   "authors": [
@@ -20,20 +20,28 @@
       "Fei\\Service\\Connect\\Common\\": "src"
     }
   },
+  "repositories": [
+    {
+      "type": "git",
+      "url": "https://github.com/flash-global/entities.git"
+    }
+  ],
   "require": {
-    "php": ">=7.0",
-    "fei/entities": "^1.0",
-    "egulias/email-validator": "~2.1",
-    "zendframework/zend-diactoros": "^1.4",
-    "zendframework/zend-permissions-acl": "^2.6",
-    "phpseclib/phpseclib": "^2.0",
-    "league/fractal": "^0.14.0",
-    "doctrine/annotations": "^1.4",
-    "doctrine/collections": "^1.4"
+    "php": "^8.3",
+    "fei/entities": "dev-migration-php-8.5",
+    "egulias/email-validator": "^4.0",
+    "laminas/laminas-diactoros": "^3.10",
+    "laminas/laminas-permissions-acl": "^2.19",
+    "phpseclib/phpseclib": "^2.0.57",
+    "league/fractal": "^0.20.2 || ^0.21.0",
+    "doctrine/annotations": "^1.14 || ^2.0",
+    "doctrine/collections": "^2.6 || ^3.1"
   },
   "require-dev": {
-    "codeception/codeception": "~2.4",
-    "squizlabs/php_codesniffer": "^3.2",
-    "jakub-onderka/php-parallel-lint": "^1.0"
+    "codeception/codeception": "^5.1",
+    "codeception/module-asserts": "^3.0",
+    "phpcompatibility/php-compatibility": "^10.0@alpha",
+    "squizlabs/php_codesniffer": "^3.13 || ^4.0",
+    "php-parallel-lint/php-parallel-lint": "^1.4"
   }
 }

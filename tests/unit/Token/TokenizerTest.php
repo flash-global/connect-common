@@ -18,7 +18,7 @@ class TokenizerTest extends TestCase
         $token = (new Tokenizer())->createToken();
 
         $this->assertEquals(40, strlen($token));
-        $this->assertRegExp('/[[:alnum:]]/', $token);
+        $this->assertMatchesRegularExpression('/[[:alnum:]]/', $token);
     }
 
     public function testCreateTokenRequest()

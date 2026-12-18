@@ -11,6 +11,8 @@ use PHPUnit\Framework\TestCase;
 
 class MessageExceptionTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testCertificateAccessors()
     {
         $exception = new MessageException();

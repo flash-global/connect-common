@@ -16,6 +16,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ApplicationGroupTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testNameAccessors()
     {
         $application = new ApplicationGroup();

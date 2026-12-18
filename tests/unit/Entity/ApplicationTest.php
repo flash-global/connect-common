@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ApplicationTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testIdAccessors()
     {
         $application = new Application();

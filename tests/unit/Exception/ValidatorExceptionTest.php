@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ValidatorExceptionTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testErrorsAccessors()
     {
         $errors = [

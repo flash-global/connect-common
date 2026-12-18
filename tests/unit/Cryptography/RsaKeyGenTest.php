@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class RsaKeyGenTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testPrivateKeySizeAccessors()
     {
         $gen = new RsaKeyGen();
@@ -28,7 +30,7 @@ class RsaKeyGenTest extends TestCase
     {
         $gen = new RsaKeyGen();
 
-        $this->assertRegExp(
+        $this->assertMatchesRegularExpression(
             '/^(-----BEGIN RSA PRIVATE KEY-----)(\v.*)+(-----END RSA PRIVATE KEY-----)$/',
             $gen->createPrivateKey()
         );

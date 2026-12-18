@@ -166,7 +166,7 @@ class ApplicationValidator extends AbstractValidator
             return false;
         }
 
-        if (0 != (integer) $bool && 1 != (integer) $bool) {
+        if (0 != (int) $bool && 1 != (int) $bool) {
             $this->addError('allow_profile_association', 'Allow profile association must be a boolean or 0 or 1');
             return false;
         }

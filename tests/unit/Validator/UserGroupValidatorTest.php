@@ -53,7 +53,7 @@ class UserGroupValidatorTest extends TestCase
         $this->assertFalse($validator->validateDefaultRole('test'));
     }
 
-    public function providerName()
+    public static function providerName()
     {
         return [
             [''],
