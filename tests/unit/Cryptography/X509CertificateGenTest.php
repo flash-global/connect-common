@@ -4,7 +4,7 @@ namespace Test\Fei\Service\Connect\Common\Cryptography;
 
 use Fei\Service\Connect\Common\Cryptography\RsaKeyGen;
 use Fei\Service\Connect\Common\Cryptography\X509CertificateGen;
-use phpseclib\File\X509;
+use phpseclib3\File\X509;
 use PHPUnit\Framework\TestCase;
 
 /**

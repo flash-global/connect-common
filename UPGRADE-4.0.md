@@ -16,7 +16,7 @@ new major versions of the dependencies.
 | league/fractal | ^0.14 | ^0.20.2 \|\| ^0.21 |
 | doctrine/collections | ^1.4 | ^2.6 \|\| ^3.1 |
 | doctrine/annotations | ^1.4 | ^1.14 \|\| ^2.0 |
-| phpseclib/phpseclib | ^2.0 | ^2.0.57 |
+| phpseclib/phpseclib | ^2.0 | ^3.0.59 |
 
 ## What an application has to check
 
@@ -43,8 +43,15 @@ new major versions of the dependencies.
   (`@Entity`, `@Column`...): only the `SimpleAnnotationReader` of doctrine/annotations 1.x
   (Doctrine ORM 2) reads them, which is why 1.14 and doctrine/collections 2.6 stay allowed.
 
+- **phpseclib 3.** The cryptography classes keep their methods and produce the same
+  material as with phpseclib 2: RSAES-OAEP / SHA-1 encryption by blocks, PKCS#1 v1.5 / SHA-1
+  signatures, PKCS#1 private keys, sha1WithRSAEncryption certificates. Keys, certificates,
+  signatures and encrypted messages are interchangeable with those of 3.3.2, in both
+  directions, and unloadable keys or certificates still give `false`. One difference:
+  `X509CertificateGen::createX509Certificate()` throws when the private key cannot be loaded,
+  where it returned an unusable certificate. An application that uses phpseclib itself must
+  move to the `phpseclib3` namespace, since both majors cannot be installed together.
+
 ## Unchanged
 
-- Cryptography: phpseclib stays on its maintained 2.0 branch. Keys, certificates,
-  signatures and encrypted messages are interchangeable with those produced by 3.3.2.
 - Entities, messages, validators, transformers and their JSON / array output.

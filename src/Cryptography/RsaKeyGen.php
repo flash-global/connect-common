@@ -2,7 +2,7 @@
 
 namespace Fei\Service\Connect\Common\Cryptography;
 
-use phpseclib\Crypt\RSA;
+use phpseclib3\Crypt\RSA;
 
 /**
  * Class KeyGen
@@ -47,9 +47,6 @@ class RsaKeyGen
      */
     public function createPrivateKey()
     {
-        $rsa = new RSA();
-        $rsa->setPrivateKeyFormat(RSA::PRIVATE_FORMAT_PKCS1);
-
-        return $rsa->createKey($this->getPrivateKeySize())['privatekey'];
+        return RSA::createKey($this->getPrivateKeySize())->toString('PKCS1');
     }
 }

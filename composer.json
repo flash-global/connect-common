@@ -32,7 +32,7 @@
     "egulias/email-validator": "^4.0",
     "laminas/laminas-diactoros": "^3.10",
     "laminas/laminas-permissions-acl": "^2.19",
-    "phpseclib/phpseclib": "^2.0.57",
+    "phpseclib/phpseclib": "^3.0.59",
     "league/fractal": "^0.20.2 || ^0.21.0",
     "doctrine/annotations": "^1.14 || ^2.0",
     "doctrine/collections": "^2.6 || ^3.1"

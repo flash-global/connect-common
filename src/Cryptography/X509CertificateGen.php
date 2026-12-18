@@ -2,8 +2,8 @@
 
 namespace Fei\Service\Connect\Common\Cryptography;
 
-use phpseclib\Crypt\RSA;
-use phpseclib\File\X509;
+use phpseclib3\Crypt\RSA;
+use phpseclib3\File\X509;
 
 /**
  * Class CertGen
@@ -85,8 +85,8 @@ class X509CertificateGen
      */
     public function createX509Certificate($privateKey)
     {
-        $rsa = new RSA();
-        $rsa->loadKey($privateKey);
+        // sha1WithRSAEncryption, the signature algorithm phpseclib 2 used by default
+        $rsa = RSA::load($privateKey)->withPadding(RSA::SIGNATURE_PKCS1)->withHash('sha1');
 
         $issuer = new X509();
         $issuer->setPrivateKey($rsa);
