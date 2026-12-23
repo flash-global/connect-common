@@ -42,7 +42,7 @@ class ApplicationGroupValidatorTest extends TestCase
         $validator->validate(new User());
     }
 
-    public function providerName()
+    public static function providerName()
     {
         return [
             [''],

@@ -43,7 +43,7 @@ class UserMinimalTransformerTest extends TestCase
         );
     }
 
-    public function dataTransform()
+    public static function dataTransform()
     {
         return [
             [

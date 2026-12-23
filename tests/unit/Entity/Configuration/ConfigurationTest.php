@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ConfigurationTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testIdAccessors()
     {
         $configuration = new Configuration();

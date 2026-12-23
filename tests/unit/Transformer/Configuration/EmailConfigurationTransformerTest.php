@@ -38,7 +38,7 @@ class EmailConfigurationTransformerTest extends TestCase
         );
     }
 
-    public function dataTransform()
+    public static function dataTransform()
     {
         return [
             [
@@ -112,7 +112,7 @@ class EmailConfigurationTransformerTest extends TestCase
         );
     }
 
-    public function dataExtract()
+    public static function dataExtract()
     {
         return [
             [

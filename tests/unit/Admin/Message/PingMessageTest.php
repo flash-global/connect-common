@@ -11,6 +11,8 @@ use PHPUnit\Framework\TestCase;
  */
 class PingMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->oneAccessors('available', true);

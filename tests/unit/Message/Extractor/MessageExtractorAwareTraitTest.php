@@ -13,6 +13,8 @@ use PHPUnit\Framework\TestCase;
  */
 class MessageExtractorAwareTraitTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testMessageExtractorAccessor()
     {
         $extractor = $this->getMockBuilder(MessageExtractor::class)->getMock();

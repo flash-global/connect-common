@@ -34,7 +34,7 @@ class EmailConfigurationValidatorTest extends TestCase
         $this->assertEmpty($validator->getErrors());
     }
 
-    public function dataEmailConfigurationValidate()
+    public static function dataEmailConfigurationValidate()
     {
         return [
             [
@@ -94,7 +94,7 @@ class EmailConfigurationValidatorTest extends TestCase
         $this->assertNotEmpty($validator->getErrors());
     }
 
-    public function dataEmailConfigurationNotValidate()
+    public static function dataEmailConfigurationNotValidate()
     {
         return [
             [

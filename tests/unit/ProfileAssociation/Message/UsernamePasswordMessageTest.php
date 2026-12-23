@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class UsernamePasswordMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testUsernameAccessor()
     {
         $message = new UsernamePasswordMessage();

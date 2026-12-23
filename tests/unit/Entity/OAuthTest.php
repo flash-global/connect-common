@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class OAuthTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->oneAccessors('id', 25);

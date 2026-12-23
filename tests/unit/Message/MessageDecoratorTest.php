@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 class MessageDecoratorTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testMessageAccessors()
     {
         $message = $this->getMockBuilder(MessageInterface::class)->getMock();

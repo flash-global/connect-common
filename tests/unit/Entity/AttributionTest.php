@@ -18,6 +18,8 @@ use PHPUnit\Framework\TestCase;
  */
 class AttributionTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testIdAccessor()
     {
         $attribution = new Attribution();
@@ -162,7 +164,7 @@ class AttributionTest extends TestCase
         $this->assertEquals($localUsername, $attribution->fetchLocalUsername());
     }
 
-    public function dataFetchLocalUsername()
+    public static function dataFetchLocalUsername()
     {
         return [
             0 => [

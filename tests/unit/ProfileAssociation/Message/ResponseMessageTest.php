@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class ResponseMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testRoleAccessor()
     {
         $message = new ResponseMessage();

@@ -15,6 +15,8 @@ use PHPUnit\Framework\TestCase;
  */
 class TokenTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testIdAccessors()
     {
         $token = new Token();

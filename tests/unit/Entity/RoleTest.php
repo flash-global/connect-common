@@ -12,6 +12,8 @@ use PHPUnit\Framework\TestCase;
  */
 class RoleTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testRoleAccessors()
     {
         $role = new Role();
@@ -50,7 +52,7 @@ class RoleTest extends TestCase
         $this->assertEquals($localUsername, $role->fetchLocalUsername());
     }
 
-    public function dataFetchLocalUsername()
+    public static function dataFetchLocalUsername()
     {
         return [
             0 => [

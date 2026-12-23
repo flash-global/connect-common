@@ -149,7 +149,7 @@ class Role extends AbstractEntity
     {
         $localUsername = null;
 
-        $roleParts = explode(':', $this->getRole());
+        $roleParts = explode(':', $this->getRole() ?? '');
         if (count($roleParts) === 3) {
             $localUsername = $roleParts[2];
         }

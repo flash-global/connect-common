@@ -13,6 +13,8 @@ use PHPUnit\Framework\TestCase;
  */
 class RegisterMessageTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testAccessors()
     {
         $this->oneAccessors('entityID', 'http://127.0.0.1:8080');

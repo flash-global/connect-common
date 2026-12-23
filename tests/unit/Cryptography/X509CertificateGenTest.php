@@ -4,7 +4,7 @@ namespace Test\Fei\Service\Connect\Common\Cryptography;
 
 use Fei\Service\Connect\Common\Cryptography\RsaKeyGen;
 use Fei\Service\Connect\Common\Cryptography\X509CertificateGen;
-use phpseclib\File\X509;
+use phpseclib3\File\X509;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 class X509CertificateGenTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testCertificateValidityAccessors()
     {
         $gen = new X509CertificateGen();
@@ -50,7 +52,7 @@ class X509CertificateGenTest extends TestCase
 
         $cert = $gen->createX509Certificate((new RsaKeyGen())->createPrivateKey());
 
-        $this->assertRegExp(
+        $this->assertMatchesRegularExpression(
             '/^(-----BEGIN CERTIFICATE-----)(\v.*)+(-----END CERTIFICATE-----)$/',
             $cert
         );

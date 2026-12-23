@@ -13,6 +13,8 @@ use PHPUnit\Framework\TestCase;
  */
 class MessageAwareTraitTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testMessageAccessors()
     {
         $message = $this->getMockBuilder(MessageInterface::class)->getMock();

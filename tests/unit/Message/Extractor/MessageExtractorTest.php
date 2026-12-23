@@ -31,7 +31,7 @@ class MessageExtractorTest extends TestCase
         $this->assertEquals($expected, $extractor->extract($data));
     }
 
-    public function dataForTestExtract()
+    public static function dataForTestExtract()
     {
         return [
             [
@@ -96,7 +96,7 @@ class MessageExtractorTest extends TestCase
         $extractor->extract($data);
     }
 
-    public function dataForTestExtractWithInvalidData()
+    public static function dataForTestExtractWithInvalidData()
     {
         return [
             [
@@ -134,7 +134,7 @@ class MessageExtractorTest extends TestCase
         $extractor->extract($data);
     }
 
-    public function dataForTestExtractWithInvalidClassName()
+    public static function dataForTestExtractWithInvalidClassName()
     {
         return [
             [

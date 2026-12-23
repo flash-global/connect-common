@@ -19,7 +19,7 @@ class SignedMessageDecorator implements SignedMessageInterface, MessageDecorator
      *
      * @param MessageInterface $message
      */
-    public function __construct(MessageInterface $message = null)
+    public function __construct(?MessageInterface $message = null)
     {
         if (!is_null($message)) {
             $this->setMessage($message);
@@ -120,6 +120,7 @@ class SignedMessageDecorator implements SignedMessageInterface, MessageDecorator
      * which is a value of any type other than a resource.
      * @since  5.4.0
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [
